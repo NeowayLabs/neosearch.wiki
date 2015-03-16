@@ -1,6 +1,78 @@
 # neosearch architecture
 
-NeoSearch is a document-based reverse index, schemaless (at the moment) that supports field searches. The most easy way of explain the internal working is with some examples.
+NeoSearch is a document-based reverse index, schemaless (at the moment) that supports field searches across indices. NeoSearch was initially designed thinking about use cases related to efficient JOIN between indices and easy index management.
+
+One of the biggest problems in the current reverse index solutions is the black-box approach of index format and the lack of tools to interact directly with them. In the majority of technology for search solutions the only interface for the index is a very limited REST API. NeoSearch solves that designing from the ground-up with a exposed low-level interface with the storage engine. 
+
+In the image below, you can see the two user interfaces:
+
+![Architecture](https://raw.githubusercontent.com/NeowayLabs/neosearch/master/docs/NeoSearch.png)
+
+The low-level interface is done in the `engine` package by [engine.Engine](https://github.com/NeowayLabs/neosearch/blob/master/engine/engine.go#L37). This object is responsible for open the index, cache them and execute the commands in the storage.
+
+The high-level interfaces is exposed by packages `neosearch` and `index`.
+
+If you really want hack into neosearch, you need to know the Engine interface very well.
+
+# Engine
+
+The first thing you need to know is that the Engine doesn't know what storage engine you is using, it only knows the [store.KVStore](https://github.com/NeowayLabs/neosearch/blob/master/store/store.go#L6) interface. Is really very easy create an index, add some documents, get them, and close. See below:
+
+```go
+package main
+
+import (
+    "fmt"
+    "github.com/NeowayLabs/neosearch/engine"
+)
+
+func main() {
+    ng := engine.New(engine.NGConfig{
+	KVCfg: &store.KVConfig{
+		DataDir: "/tmp/",
+		Debug:   false,
+	},
+    })
+
+    defer ng.Close()
+
+    command := engine.Command{}
+    command.Index = "document.db"
+    command.Command = "set"
+    command.Key = "hello"
+    command.Value = "world"
+    
+    _, err := ng.Execute(command)
+
+    if err != nil {
+        panic(err)
+    }
+
+    command.Command = "get"
+    command.Key = "hello"
+
+    ret, err := ng.Execute(command)
+
+    if err != nil {
+        panic(err)
+    }
+
+    fmt.Println("Got: ", string(ret))
+}
+```
+
+After run this, you can verify that the directory `/tmp/document.db` was created with the LSM content for the index.
+
+The `engine.Command` is the unique data structure for communicate with the index, the available commands are below:
+
+* set
+* get
+* delete
+* mergeset
+
+# Indexing steps
+
+The most easy way of explain the internal working is with some examples.
 
 Let's say that we want to create a index called "operating_systems" and index the five documents below for future searches:
 
@@ -48,7 +120,7 @@ Document 3
     "id": 3,
     "name": "ArchLinux",
     "family": "unix",
-    "year": 2002,
+    "year": 2002,![Architecture](https://raw.githubusercontent.com/NeowayLabs/neosearch/master/docs/NeoSearch.png)
     "kernel": "Linux",
     "kernelType": "monolithic",
     "authors": [
@@ -86,7 +158,7 @@ Document 5
 }
 ```
 
-We can easily simulate the process of indexing this five documents with the [neosearch-cli](https://bitbucket.org/i4k/neosearch-cli) tool and a bit of manual process.
+We can easily simulate the process of indexing this five documents with the [neosearch-cli](https://github.com/NeowayLabs/neosearch-cli) tool and a bit of manual process.
 
 If we want to create the index located at /data directory. Then, the process/algorithm for create and index the documents is like below:
 
