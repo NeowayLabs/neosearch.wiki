@@ -24,6 +24,7 @@ package main
 import (
     "fmt"
     "github.com/NeowayLabs/neosearch/engine"
+    "github.com/NeowayLabs/neosearch/store"
 )
 
 func main() {
