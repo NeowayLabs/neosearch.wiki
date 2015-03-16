@@ -39,8 +39,8 @@ func main() {
     command := engine.Command{}
     command.Index = "document.db"
     command.Command = "set"
-    command.Key = "hello"
-    command.Value = "world"
+    command.Key = []byte("hello")
+    command.Value = []byte("world")
     
     _, err := ng.Execute(command)
 
@@ -49,7 +49,7 @@ func main() {
     }
 
     command.Command = "get"
-    command.Key = "hello"
+    command.Key = []byte("hello")
 
     ret, err := ng.Execute(command)
 
