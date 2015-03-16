@@ -120,7 +120,7 @@ Document 3
     "id": 3,
     "name": "ArchLinux",
     "family": "unix",
-    "year": 2002,![Architecture](https://raw.githubusercontent.com/NeowayLabs/neosearch/master/docs/NeoSearch.png)
+    "year": 2002,
     "kernel": "Linux",
     "kernelType": "monolithic",
     "authors": [
