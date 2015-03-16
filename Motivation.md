@@ -5,7 +5,7 @@ To understand the motivation of NeoSearch's creation, we need a bit of info abou
 Lucene and SOLR was used internally at [Neoway](http://www.neoway.com.br) for more than five years and at that time it was the only mature tech for full text search on the market. When we had only one main index, which stored all the search information, the SOLR solved our problem very well. But as the company grew, and the information captured by our robots became more structured, the flat characteristic of Lucene / SOLR began not solve correctly. In short, Lucene was not designed to JOIN between different indices. All current solutions to this problem, both in SOLR and ElasticSearch are workarounds to solve a problem in an architecture that does not solve that. At first we tried to arrange the information in separated indices and use the "join" syntax available in SOLR-4 to search relations between them, but in this way we completely [lost the ability to scale horizontally](https://wiki.apache.org/solr/DistributedSearch#line-38). The actual solution presented for this by SOLR and ELK is the parent-child relationship between documents. This is a better approach, but in the same way the index doesn't scale correctly across shards. Some problems are:
 
 * The child documents are always stored in the same shard of parent documents;
-* All of map of parent and child IDs are stored in memory (docIdSize * NParentWithChild + TotalOfChildRelations * 8 bytes);
+* All map of parent and child IDs are stored in memory (docIdSize * NParentWithChild + TotalOfChildRelations * 8 bytes);
 * Child document is limited to have only one parent;
 
 To explain this limitations think in the following example of indexing USA population and companies:
