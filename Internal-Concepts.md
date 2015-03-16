@@ -28,10 +28,10 @@ import (
 
 func main() {
     ng := engine.New(engine.NGConfig{
-	KVCfg: &store.KVConfig{
+	    KVCfg: &store.KVConfig{
 		DataDir: "/tmp/",
 		Debug:   false,
-	},
+	    },
     })
 
     defer ng.Close()
