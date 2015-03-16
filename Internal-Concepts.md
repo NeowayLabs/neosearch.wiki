@@ -19,6 +19,9 @@ If you really want hack into neosearch, you need to know the Engine interface ve
 The first thing you need to know is that the Engine doesn't know what storage engine you is using, it only knows the [store.KVStore](https://github.com/NeowayLabs/neosearch/blob/master/store/store.go#L6) interface. Is really very easy create an index, add some documents, get them, and close. See below:
 
 ```go
+// Simple example using the Engine interface
+// Build with:
+//     go build -v -tags leveldb
 package main
 
 import (
