@@ -162,7 +162,7 @@ Document 5
 }
 ```
 
-We can easily simulate the process of indexing this five documents with the [neosearch-cli](https://github.com/NeowayLabs/neosearch-cli) tool and a bit of manual process.
+We can easily simulate the process of indexing this five documents with the [neosearch-cli](https://github.com/NeowayLabs/neosearch/tree/master/neosearch-cli) tool and a bit of manual process.
 
 If we want to create the index located at /data directory. Then, the process/algorithm for create and index the documents is like below:
 
