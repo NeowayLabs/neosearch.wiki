@@ -2,7 +2,7 @@
 
 NeoSearch is a document-based reverse index, schemaless (at the moment) that supports field searches across indices. NeoSearch was initially designed thinking about use cases related to efficient JOIN between indices and easy index management.
 
-One of the biggest problems in the current reverse index solutions is the black-box approach of index format and the lack of tools to interact directly with them. In the majority of technology for search solutions the only interface for the index is a very limited REST API. NeoSearch solves that designing from the ground-up with a exposed low-level interface with the storage engine. 
+One of the biggest problems in the current reverse index solutions is the black-box approach of the index format and the lack of tools to interact directly with them. In the majority of technology for search solutions, the only interface for the index is a very limited REST API. NeoSearch solves that designing from the ground-up with a exposed low-level interface with the storage engine. 
 
 In the image below, you can see the two user interfaces:
 
@@ -10,13 +10,13 @@ In the image below, you can see the two user interfaces:
 
 The low-level interface is done in the `engine` package by [engine.Engine](https://github.com/NeowayLabs/neosearch/blob/master/engine/engine.go#L37). This object is responsible for open the index, cache them and execute the commands in the storage.
 
-The high-level interfaces is exposed by packages `neosearch` and `index`.
+Packages `neosearch` and `index` exposes the high-level interface.
 
-If you really want hack into neosearch, you need to know the Engine interface very well.
+If you want hack into neosearch, you need to know the Engine interface very well.
 
 # Engine
 
-The first thing you need to know is that the Engine doesn't know what storage engine you is using, it only knows the [store.KVStore](https://github.com/NeowayLabs/neosearch/blob/master/store/store.go#L6) interface. Is really very easy create an index, add some documents, get them, and close. See below:
+The first thing you need to know is that the Engine doesn't know what storage engine you are using, it only knows the [store.KVStore](https://github.com/NeowayLabs/neosearch/blob/master/store/store.go#L6) interface. With NeoSearch is very easy to create an index, add some documents, get them, and close. See below:
 
 ```go
 // Simple example using the Engine interface
@@ -67,7 +67,7 @@ func main() {
 
 After run this, you can verify that the directory `/tmp/document.db` was created with the LSM content for the index.
 
-The `engine.Command` is the unique data structure for communicate with the index, the available commands are below:
+The `engine.Command` is the unique data structure for communicates with the index, the available commands are below:
 
 * set
 * get
@@ -76,9 +76,9 @@ The `engine.Command` is the unique data structure for communicate with the index
 
 # Indexing steps
 
-The most easy way of explain the internal working is with some examples.
+The easiest way of explain the internal working is with some examples.
 
-Let's say that we want to create a index called "operating_systems" and index the five documents below for future searches:
+Let's say that we want to create an index called "operating_systems" and index the five documents below for future searches:
 
 Document 1
 ```json
@@ -174,7 +174,7 @@ If we want to create the index located at /data directory. Then, the process/alg
         2. Use an analyzer for create a list of tokens of field value;
         3. For each token, do the steps below:
             1. Verify in the field database if already exists documents indexed for that token: `store.Get("<token name>")`. 
-            2. Add the current document ID for the set of ID's for the token. (if this is the first time the token was indexed for this field, then create a array with only the document ID)
+            2. Add the current document ID for the set of ID's for the token. (if this is the first time the token was indexed for this field, then create an array with only the document ID)
             3. Stores this token in the <field>.idx, using the token as key and the array of ID's as value. `store.Set("<token>", [<id1>, <id2>, ...])`
 
 The algorithm above can be summarized in the following shell script:
