@@ -168,14 +168,14 @@ If we want to create the index located at /data directory. Then, the process/alg
 
 1. Create a new directory at /data/operating_system;
 2. For each document, do the steps below:
-    1. Stores the entire document at "/data/operating_system/documents.db" with key = <id of document> and value the entire document; See #1
+    1. Stores the entire document at "/data/operating_system/documents.db" with key = &lt;id of document&gt; and value the entire document; See #1
     2. For each field of document, do the steps below:
-        1. Create (if not exists) a database at /data/operating_system/<field name>.idx;
-        2. Use an analyzer for create a list of tokens of field value;
+        1. Create (if not exists) a database at /data/operating_system/&lt;field name&gt;.idx;
+        2. Use an analyzer to create a list of tokens of field value;
         3. For each token, do the steps below:
-            1. Verify in the field database if already exists documents indexed for that token: `store.Get("<token name>")`. 
+            1. Verify in the field database if already exists documents indexed for that token: `store.Get("&lt;token name&gt;")`. 
             2. Add the current document ID for the set of ID's for the token. (if this is the first time the token was indexed for this field, then create an array with only the document ID)
-            3. Stores this token in the <field>.idx, using the token as key and the array of ID's as value. `store.Set("<token>", [<id1>, <id2>, ...])`
+            3. Stores this token in the <field>.idx, using the token as key and the array of ID's as value. `store.Set("&lt;token&gt;", [&lt;id1&gt;, &lt;id2&gt;, ...])`
 
 The algorithm above can be summarized in the following shell script:
 
