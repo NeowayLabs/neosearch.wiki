@@ -6,7 +6,7 @@ One of the biggest problems in the current reverse index solutions is the black-
 
 In the image below, you can see the two user interfaces:
 
-![Architecture](https://raw.githubusercontent.com/NeowayLabs/neosearch/master/docs/NeoSearch.png)
+![Architecture](https://raw.githubusercontent.com/NeowayLabs/neosearch/master/docs/img/NeoSearch.png)
 
 The low-level interface is done in the `engine` package by [engine.Engine](https://github.com/NeowayLabs/neosearch/blob/master/engine/engine.go#L37). This object is responsible for open the index, cache them and execute the commands in the storage.
 
