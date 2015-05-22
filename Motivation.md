@@ -1,14 +1,14 @@
 # Motivation
 
-To understand the motivation of NeoSearch's creation, we need a bit of info about the project [Lucene](http://lucene.apache.org/) and the data model that it doesn't work.
+To understand the motivation of NeoSearch's creation, we need a bit of info about the project [Lucene](http://lucene.apache.org/) and the data model that it doesn't work with.
 
-Lucene and SOLR were used internally at [Neoway](http://www.neoway.com.br) for more than five years and at that time it was the only mature tech for full-text search on the market. When we had only one main index, which stored all the search information, the SOLR solved our problem very well. But as the company grew, and the information captured by our robots became more structured, the flat characteristic of Lucene / SOLR began not solve correctly. In short, Lucene was not designed to JOIN between different indices. All current solutions to this problem, both in SOLR and ElasticSearch are workarounds to solve a problem in an architecture that does not solve that. At first we tried to arrange the information in separate indices and use the "Join" syntax available in SOLR-4 to search relations between them. But in this way we completely [lost the ability to scale horizontally](https://wiki.apache.org/solr/DistributedSearch#line-38). The actual solution presented for this by SOLR and ELK is the parent-child relationship between documents. This technique is a better approach, but, in the same way, the index doesn't scale correctly across shards. Some problems are:
+Lucene and SOLR were used internally at [Neoway](http://www.neoway.com.br) for more than five years and during this time it was the only mature tech for full-text search on the market. When we had only one main index, which stored all the search information, the SOLR solved our problem very well. But as the company grew, and the information captured by our robots became more structured, the flat characteristic of Lucene / SOLR began to show clear limitations. In short, Lucene was not designed to JOIN between different indices. All current solutions to this problem, both in SOLR and ElasticSearch, are workarounds to solve a problem in an architecture that is not designed to solve that problem. At first we tried to arrange the information in separate indices and use the "Join" syntax available in SOLR-4 to search relations between them. But in this way we completely [lost the ability to scale horizontally](https://wiki.apache.org/solr/DistributedSearch#line-38). The actual solution presented for this by SOLR and ELK is the parent-child relationship between documents. This technique is a better approach, but, in the same way, the index doesn't scale correctly across shards. Some problems are:
 
 * The child documents are always stored in the same shard of parent documents;
 * All map of parent and child IDs are stored in memory;
 * Child document is limited to have only one parent;
 
-To explain these limitations think in the following example of indexing USA population and companies:
+To explain these limitations, think in the following example of indexing USA population and companies:
 
 Imagine we have an index called "people" that have 310 million entries and we have other index called "company" that have 31.6 million entries. The company index has a relationship with the people index by the "partner" field and "employ" field. 
 
@@ -19,12 +19,12 @@ Using the solution available using Lucene indices, we have to first index the pa
 
 * So, the first problem that arise is that we will end with irregular shards. The size (MEM, CPU, Disk, etc.) needed by the shard machines isn't predictable. But this is not critical because we can solve with tools like AWS auto-scaling. 
 
-* Another problem is that for each relationship with people index, You will need replicate the information in another index (like partner_people, employee_people, former_employee_people, etc.).
+* Another problem is that for each relationship with people index, you will need to replicate the information in another index (like partner_people, employee_people, former_employee_people, etc.).
 
 * If the information of one entry in the people index change, we will need to update this information in every "people like" index. **Critical** in our data model.
 
-* For each parent-child relationship, ELK will maintain the parent IDs (in string format) and child IDs (8 bytes per ID) for each relation in memory. This implementation can be a serious problem if the parent index has a lot of relations. In the case above is ~ **4.75 GB** for the average of 3 partners and three employee per company.
+* For each parent-child relationship, ELK will maintain the parent IDs (in string format) and child IDs (8 bytes per ID) for each relation in memory. This implementation can be a serious problem if the parent index has a lot of relations. In the case above is ~ **4.75 GB** if we consider an average of 3 partners and three employees per company.
 
-The items above are only an example that shows that relationships are a big problem in the current search solutions. In the business intelligence field, we need cross a lot of information between each other to find patterns, trends, frauds, etc., and duplicate all of that information on the indices isn't an option. We know that search engines aren't relational databases, but manage relationships in a reverse index is crucial today and for this reason ElasticSearch and SOLR support workarounds for this.
+The item above is only one example that shows that relationships are a big problem in the current search solutions. In the business intelligence field, we need to cross a lot of information to find patterns, trends, frauds, etc., and duplicate all of that information on the indices isn't an option. We know that search engines aren't relational databases, but to manage relationships in a reverse index is crucial today, and for this reason ElasticSearch and SOLR support workarounds for this.
 
-NeoSearch was born with all of that concepts in mind. We seek for a reverse index solution that manage relationships efficiently.
+NeoSearch was born in this context. We seek for a reverse index solution that manage relationships efficiently.
