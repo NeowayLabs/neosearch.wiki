@@ -27,4 +27,4 @@ Using the solution available in Lucene indices, we have to first index the paren
 
 The item above is only one example that shows that relationships are a big problem in the current search solutions. In the business intelligence field, we need to cross a lot of information to find patterns, trends, frauds, etc., and duplicate all of that information on the indices isn't an option. We know that search engines aren't relational databases, but to manage relationships in a reverse index is crucial today, and for this reason ElasticSearch and SOLR support workarounds for this.
 
-NeoSearch was born in this context. We seek for a reverse index solution that manage relationships efficiently.
+NeoSearch was born in this context. We seek for a reverse index solution that manages relationships efficiently.
