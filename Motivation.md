@@ -15,7 +15,7 @@ Imagine we have an index called "people" that have 310 million entries and we ha
 * Each company have one or more partners in the people index;
 * Each company have zero or more employees in the people index;
 
-Using the solution available using Lucene indices, we have to first index the parent documents, in this case "company" documents, and then index two others indices for people. The first for index the partners and the other for index the employees. For each partner, we will index in the "people_partner" index specifying the correct company parent. And, for each employee people we will index in the "people_employee" index specifying the parent company document.
+Using the solution available in Lucene indices, we have to first index the parent documents, in this case "company" documents, and then index two others indices for people. The first for index the partners and the other for index the employees. For each partner, we will index in the "people_partner" index specifying the correct company parent. And, for each employee people we will index in the "people_employee" index specifying the parent company document.
 
 * So, the first problem that arise is that we will end with irregular shards. The size (MEM, CPU, Disk, etc.) needed by the shard machines isn't predictable. But this is not critical because we can solve with tools like AWS auto-scaling. 
 
