@@ -1,4 +1,3 @@
-# Documentation
 
-* [Motivation](https://github.com/NeowayLabs/neosearch/wiki/Motivation)
-* [Internal concepts](https://github.com/NeowayLabs/neosearch/wiki/Internal-Concepts)
+
+Page moved to [https://github.com/NeowayLabs/neosearch/tree/master/docs](https://github.com/NeowayLabs/neosearch/tree/master/docs)
